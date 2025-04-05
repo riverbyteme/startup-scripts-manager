@@ -1,6 +1,7 @@
 import argparse
 import json
 import os
+import subprocess
 from pathlib import Path
 
 HOME = Path.home()
@@ -59,12 +60,17 @@ def cmd_run(args):
     cfg = load_config()
     prof = args.profile
     items = cfg.get("profiles", {}).get(prof, [])
+    env = os.environ.copy()
+    env.update({"SSM_PROFILE": prof})
     for it in items:
         p = SCRIPTS_DIR / it
         if not p.exists():
             print(f"skip missing: {it}")
             continue
-        os.system(f"\"{p}\"")
+        try:
+            subprocess.run([str(p)], check=True, env=env)
+        except subprocess.CalledProcessError as e:
+            print(f"script failed: {it} (exit {e.returncode})")
 
 
 def build_parser():
