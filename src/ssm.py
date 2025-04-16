@@ -36,7 +36,7 @@ def cmd_add(args):
     cfg = load_config()
     prof = args.profile
     cfg.setdefault("profiles", {}).setdefault(prof, [])
-    name = Path(args.path).name
+    name = args.name or Path(args.path).name
     dest = SCRIPTS_DIR / name
     data = Path(args.path).read_bytes()
     dest.write_bytes(data)
@@ -82,6 +82,7 @@ def build_parser():
 
     s = sub.add_parser("add", help="Add script to a profile")
     s.add_argument("path")
+    s.add_argument("--name", help="Store under a different name")
     s.add_argument("--profile", default="default")
     s.set_defaults(fn=cmd_add)
 
