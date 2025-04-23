@@ -14,3 +14,9 @@ A small CLI to organize and run personal startup scripts on macOS/Linux.
 - `ssm run --profile work`
 
 Scripts run with `SSM_PROFILE` in the environment.
+
+## Notes
+
+- Config lives in `~/.ssm` with a simple `config.json`.
+- Profiles are arrays of script names stored under `~/.ssm/scripts`.
+- You can rename on add with `--name`.
