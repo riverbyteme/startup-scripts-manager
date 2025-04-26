@@ -49,7 +49,10 @@ def cmd_add(args):
 
 def cmd_list(args):
     cfg = load_config()
-    for prof, items in cfg.get("profiles", {}).items():
+    profs = cfg.get("profiles", {})
+    if args.profile and args.profile != "*":
+        profs = {args.profile: profs.get(args.profile, [])}
+    for prof, items in profs.items():
         print(f"[{prof}]")
         for it in items:
             print(f" - {it}")
@@ -87,6 +90,7 @@ def build_parser():
     s.set_defaults(fn=cmd_add)
 
     s = sub.add_parser("list", help="List profiles and scripts")
+    s.add_argument("--profile", default="*")
     s.set_defaults(fn=cmd_list)
 
     s = sub.add_parser("run", help="Run scripts for a profile")
